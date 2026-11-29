@@ -16,7 +16,7 @@
         android:layout_height="wrap_content"
         android:text="@string/title_report"
         android:textColor="@color/tarot_gold_accent"
-        android:textSize="22sp"
+        android:textSize="24sp"
         android:textStyle="bold" />
 
     <ScrollView
@@ -46,7 +46,7 @@
                     android:layout_height="wrap_content"
                     android:text="占卜問題："
                     android:textColor="@color/tarot_text_primary"
-                    android:textSize="15sp"
+                    android:textSize="17sp"
                     android:textStyle="bold" />
 
                 <TextView
@@ -56,7 +56,8 @@
                     android:layout_marginTop="6dp"
                     android:text="牌陣：五牌陣 | 統計：正位 3 / 逆位 2 | 大牌 2 / 小牌 3"
                     android:textColor="@color/tarot_gold_light"
-                    android:textSize="13sp" />
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
             </LinearLayout>
 
             <!-- Cards RecyclerView -->
@@ -66,7 +67,7 @@
                 android:layout_marginTop="16dp"
                 android:text="全牌陣抽牌鎖定記錄："
                 android:textColor="@color/tarot_text_primary"
-                android:textSize="15sp"
+                android:textSize="17sp"
                 android:textStyle="bold" />
 
             <androidx.recyclerview.widget.RecyclerView
@@ -83,7 +84,7 @@
                 android:layout_marginTop="16dp"
                 android:text="AI 解牌 Prompt (預覽與匯出區)："
                 android:textColor="@color/tarot_gold_accent"
-                android:textSize="15sp"
+                android:textSize="17sp"
                 android:textStyle="bold" />
 
             <TextView
@@ -92,7 +93,7 @@
                 android:layout_marginTop="4dp"
                 android:text="@string/ai_prompt_notice"
                 android:textColor="@color/tarot_text_secondary"
-                android:textSize="12sp" />
+                android:textSize="14sp" />
 
             <EditText
                 android:id="@+id/et_ai_prompt"
@@ -102,7 +103,7 @@
                 android:background="@color/tarot_surface_variant"
                 android:padding="12dp"
                 android:textColor="@color/tarot_text_primary"
-                android:textSize="12sp"
+                android:textSize="14sp"
                 android:gravity="top|start"
                 android:focusable="true"
                 android:focusableInTouchMode="true"
@@ -125,7 +126,7 @@
             android:layout_height="52dp"
             android:text="@string/btn_copy_ai_prompt"
             android:textColor="@color/black"
-            android:textSize="16sp"
+            android:textSize="17sp"
             android:textStyle="bold"
             android:backgroundTint="@color/tarot_gold_accent" />
 
@@ -142,7 +143,8 @@
                 android:layout_weight="1"
                 android:text="@string/btn_share_report"
                 android:textColor="@color/tarot_text_primary"
-                android:textSize="13sp"
+                android:textSize="15sp"
+                android:textStyle="bold"
                 android:backgroundTint="@color/tarot_surface" />
 
             <com.google.android.material.button.MaterialButton
@@ -153,7 +155,8 @@
                 android:layout_marginStart="8dp"
                 android:text="@string/btn_new_reading"
                 android:textColor="@color/tarot_text_primary"
-                android:textSize="13sp"
+                android:textSize="15sp"
+                android:textStyle="bold"
                 android:backgroundTint="@color/tarot_surface_variant" />
         </LinearLayout>
     </LinearLayout>
