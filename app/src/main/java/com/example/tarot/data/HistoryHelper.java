@@ -43,24 +43,52 @@ public class HistoryHelper extends SQLiteOpenHelper {
 
     @Override
     public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
-        db.execSQL("DROP TABLE IF EXISTS " + TABLE_READINGS);
-        onCreate(db);
+        // Reading additions are optional JSON fields, so this version needs no table migration.
+        // Preserve user history; future schema changes must add explicit non-destructive migrations.
     }
 
     public long saveReading(TarotReading reading) {
         if (reading == null) return -1;
         try {
-            SQLiteDatabase db = this.getWritableDatabase();
-            ContentValues values = new ContentValues();
-            values.put(COLUMN_QUESTION, reading.getQuestion());
-            values.put(COLUMN_SPREAD_NAME, reading.getSpreadName());
-            values.put(COLUMN_TIMESTAMP, reading.getTimestamp());
-            values.put(COLUMN_JSON, reading.toJSONObject().toString());
-
-            return db.insert(TABLE_READINGS, null, values);
+            return getWritableDatabase().insert(TABLE_READINGS, null, toContentValues(reading));
         } catch (JSONException e) {
             e.printStackTrace();
             return -1;
+        }
+    }
+
+    /** Updates an existing history item or inserts it once if it has not been persisted yet. */
+    public boolean saveOrUpdateReading(TarotReading reading) {
+        if (reading == null) return false;
+        try {
+            SQLiteDatabase db = getWritableDatabase();
+            ContentValues values = toContentValues(reading);
+            int updated = db.update(TABLE_READINGS, values, COLUMN_TIMESTAMP + " = ?",
+                    new String[]{String.valueOf(reading.getTimestamp())});
+            if (updated > 0 || hasTimestamp(db, reading.getTimestamp())) {
+                return true;
+            }
+            return db.insert(TABLE_READINGS, null, values) >= 0;
+        } catch (JSONException e) {
+            e.printStackTrace();
+            return false;
+        }
+    }
+
+    private ContentValues toContentValues(TarotReading reading) throws JSONException {
+        ContentValues values = new ContentValues();
+        values.put(COLUMN_QUESTION, reading.getQuestion());
+        values.put(COLUMN_SPREAD_NAME, reading.getSpreadName());
+        values.put(COLUMN_TIMESTAMP, reading.getTimestamp());
+        values.put(COLUMN_JSON, reading.toJSONObject().toString());
+        return values;
+    }
+
+    private boolean hasTimestamp(SQLiteDatabase db, long timestamp) {
+        try (Cursor cursor = db.query(TABLE_READINGS, new String[]{COLUMN_ID},
+                COLUMN_TIMESTAMP + " = ?", new String[]{String.valueOf(timestamp)},
+                null, null, null, "1")) {
+            return cursor.moveToFirst();
         }
     }
 

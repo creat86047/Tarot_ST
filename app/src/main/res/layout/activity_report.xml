@@ -77,6 +77,162 @@
                 android:layout_marginTop="8dp"
                 android:nestedScrollingEnabled="false" />
 
+            <!-- Optional, local-only prospective prediction and later outcome review -->
+            <LinearLayout
+                android:id="@+id/layout_prediction_tracking"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:background="@color/tarot_surface"
+                android:orientation="vertical"
+                android:padding="14dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/prediction_section_title"
+                    android:textColor="@color/tarot_gold_accent"
+                    android:textSize="17sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="@string/prediction_notice"
+                    android:textColor="@color/tarot_text_secondary"
+                    android:textSize="13sp" />
+
+                <LinearLayout
+                    android:id="@+id/layout_prediction_entry"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <EditText
+                        android:id="@+id/et_prediction_text"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:background="@color/tarot_surface_variant"
+                        android:gravity="top|start"
+                        android:hint="@string/prediction_text_hint"
+                        android:inputType="textCapSentences|textMultiLine"
+                        android:minHeight="72dp"
+                        android:padding="10dp"
+                        android:textColor="@color/tarot_text_primary"
+                        android:textColorHint="@color/tarot_text_secondary"
+                        android:textSize="14sp" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btn_prediction_deadline"
+                        android:layout_width="match_parent"
+                        android:layout_height="48dp"
+                        android:layout_marginTop="8dp"
+                        android:text="@string/prediction_deadline_choose"
+                        android:textColor="@color/tarot_text_primary"
+                        android:backgroundTint="@color/tarot_surface_variant" />
+
+                    <EditText
+                        android:id="@+id/et_prediction_confidence"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:background="@color/tarot_surface_variant"
+                        android:hint="@string/prediction_confidence_hint"
+                        android:inputType="number"
+                        android:padding="10dp"
+                        android:textColor="@color/tarot_text_primary"
+                        android:textColorHint="@color/tarot_text_secondary"
+                        android:textSize="14sp" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btn_save_prediction"
+                        android:layout_width="match_parent"
+                        android:layout_height="48dp"
+                        android:layout_marginTop="8dp"
+                        android:text="@string/prediction_save"
+                        android:textColor="@color/black"
+                        android:backgroundTint="@color/tarot_gold_accent" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/tv_prediction_saved"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:textColor="@color/tarot_gold_light"
+                    android:textSize="13sp"
+                    android:visibility="gone" />
+
+                <LinearLayout
+                    android:id="@+id/layout_prediction_review"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:visibility="gone">
+
+                    <TextView
+                        android:id="@+id/tv_prediction_review_state"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:textColor="@color/tarot_text_secondary"
+                        android:textSize="13sp" />
+
+                    <RadioGroup
+                        android:id="@+id/rg_prediction_outcome"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+
+                        <RadioButton
+                            android:id="@+id/rb_prediction_occurred"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/prediction_outcome_occurred"
+                            android:textColor="@color/tarot_text_primary" />
+
+                        <RadioButton
+                            android:id="@+id/rb_prediction_not_occurred"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/prediction_outcome_not_occurred"
+                            android:textColor="@color/tarot_text_primary" />
+
+                        <RadioButton
+                            android:id="@+id/rb_prediction_unclear"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/prediction_outcome_unclear"
+                            android:textColor="@color/tarot_text_primary" />
+                    </RadioGroup>
+
+                    <EditText
+                        android:id="@+id/et_prediction_review_note"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="@color/tarot_surface_variant"
+                        android:gravity="top|start"
+                        android:hint="@string/prediction_review_note_hint"
+                        android:inputType="textCapSentences|textMultiLine"
+                        android:minHeight="64dp"
+                        android:padding="10dp"
+                        android:textColor="@color/tarot_text_primary"
+                        android:textColorHint="@color/tarot_text_secondary"
+                        android:textSize="14sp" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btn_save_prediction_review"
+                        android:layout_width="match_parent"
+                        android:layout_height="48dp"
+                        android:layout_marginTop="8dp"
+                        android:text="@string/prediction_review_save"
+                        android:textColor="@color/black"
+                        android:backgroundTint="@color/tarot_gold_accent" />
+                </LinearLayout>
+            </LinearLayout>
+
             <!-- AI Prompt Preview Box -->
             <TextView
                 android:layout_width="wrap_content"

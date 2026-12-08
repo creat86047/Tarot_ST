@@ -12,11 +12,23 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class TarotReading implements Serializable, Parcelable {
+    public static final String OUTCOME_PENDING = "pending";
+    public static final String OUTCOME_OCCURRED = "occurred";
+    public static final String OUTCOME_NOT_OCCURRED = "not_occurred";
+    public static final String OUTCOME_UNCLEAR = "unclear";
+
     private String question;
     private String spreadName;
     private List<String> positionMeanings;
     private List<TarotCard> drawnCards;
     private long timestamp;
+    private String predictionText;
+    private long predictionDeadlineMillis;
+    private int predictionConfidencePercent = -1;
+    private long predictionRecordedAtMillis;
+    private String predictionOutcome = OUTCOME_PENDING;
+    private String predictionReviewNote;
+    private long predictionReviewedAtMillis;
 
     protected TarotReading(Parcel in) {
         question = in.readString();
@@ -24,6 +36,13 @@ public class TarotReading implements Serializable, Parcelable {
         positionMeanings = in.createStringArrayList();
         drawnCards = in.createTypedArrayList(TarotCard.CREATOR);
         timestamp = in.readLong();
+        predictionText = in.readString();
+        predictionDeadlineMillis = in.readLong();
+        predictionConfidencePercent = in.readInt();
+        predictionRecordedAtMillis = in.readLong();
+        predictionOutcome = in.readString();
+        predictionReviewNote = in.readString();
+        predictionReviewedAtMillis = in.readLong();
     }
 
     public TarotReading(String question, String spreadName, List<String> positionMeanings) {
@@ -85,11 +104,105 @@ public class TarotReading implements Serializable, Parcelable {
         this.timestamp = timestamp;
     }
 
+    public String getPredictionText() {
+        return predictionText;
+    }
+
+    public long getPredictionDeadlineMillis() {
+        return predictionDeadlineMillis;
+    }
+
+    public int getPredictionConfidencePercent() {
+        return predictionConfidencePercent;
+    }
+
+    public long getPredictionRecordedAtMillis() {
+        return predictionRecordedAtMillis;
+    }
+
+    public String getPredictionOutcome() {
+        return predictionOutcome == null ? OUTCOME_PENDING : predictionOutcome;
+    }
+
+    public String getPredictionReviewNote() {
+        return predictionReviewNote;
+    }
+
+    public long getPredictionReviewedAtMillis() {
+        return predictionReviewedAtMillis;
+    }
+
+    public boolean hasPrediction() {
+        return predictionText != null && !predictionText.trim().isEmpty()
+                && predictionDeadlineMillis > 0 && predictionRecordedAtMillis > 0;
+    }
+
+    public boolean hasPredictionReview() {
+        return predictionReviewedAtMillis > 0 && !OUTCOME_PENDING.equals(getPredictionOutcome());
+    }
+
+    /** Records a future, immutable prediction before the chosen review deadline. */
+    public boolean recordPrediction(String text, long deadlineMillis, int confidencePercent,
+                                    long recordedAtMillis) {
+        if (hasPrediction() || text == null || text.trim().isEmpty()
+                || recordedAtMillis <= 0 || deadlineMillis <= recordedAtMillis
+                || (confidencePercent != -1 && (confidencePercent < 0 || confidencePercent > 100))) {
+            return false;
+        }
+        predictionText = text.trim();
+        predictionDeadlineMillis = deadlineMillis;
+        predictionConfidencePercent = confidencePercent;
+        predictionRecordedAtMillis = recordedAtMillis;
+        predictionOutcome = OUTCOME_PENDING;
+        predictionReviewNote = null;
+        predictionReviewedAtMillis = 0;
+        return true;
+    }
+
+    /** Records one post-deadline review; the original prediction remains unchanged. */
+    public boolean recordPredictionOutcome(String outcome, String note, long reviewedAtMillis) {
+        if (!hasPrediction() || hasPredictionReview() || reviewedAtMillis < predictionDeadlineMillis
+                || !isReviewOutcome(outcome)) {
+            return false;
+        }
+        predictionOutcome = outcome;
+        predictionReviewNote = note == null ? "" : note.trim();
+        predictionReviewedAtMillis = reviewedAtMillis;
+        return true;
+    }
+
+    /** Rolls back an in-memory prediction if local persistence failed. */
+    public void clearUnreviewedPrediction() {
+        if (hasPredictionReview()) return;
+        predictionText = null;
+        predictionDeadlineMillis = 0;
+        predictionConfidencePercent = -1;
+        predictionRecordedAtMillis = 0;
+        predictionOutcome = OUTCOME_PENDING;
+        predictionReviewNote = null;
+        predictionReviewedAtMillis = 0;
+    }
+
+    /** Rolls back an in-memory review if local persistence failed. */
+    public void clearUnpersistedPredictionReview() {
+        if (!hasPredictionReview()) return;
+        predictionOutcome = OUTCOME_PENDING;
+        predictionReviewNote = null;
+        predictionReviewedAtMillis = 0;
+    }
+
     public JSONObject toJSONObject() throws JSONException {
         JSONObject json = new JSONObject();
         json.put("question", question);
         json.put("spreadName", spreadName);
         json.put("timestamp", timestamp);
+        json.put("predictionText", predictionText);
+        json.put("predictionDeadlineMillis", predictionDeadlineMillis);
+        json.put("predictionConfidencePercent", predictionConfidencePercent);
+        json.put("predictionRecordedAtMillis", predictionRecordedAtMillis);
+        json.put("predictionOutcome", getPredictionOutcome());
+        json.put("predictionReviewNote", predictionReviewNote);
+        json.put("predictionReviewedAtMillis", predictionReviewedAtMillis);
 
         JSONArray posArray = new JSONArray();
         if (positionMeanings != null) {
@@ -111,8 +224,8 @@ public class TarotReading implements Serializable, Parcelable {
     }
 
     public static TarotReading fromJSONObject(JSONObject json) throws JSONException {
-        String question = json.getString("question");
-        String spreadName = json.getString("spreadName");
+        String question = json.optString("question", "");
+        String spreadName = json.optString("spreadName", "");
 
         List<String> posList = new ArrayList<>();
         JSONArray posArray = json.optJSONArray("positionMeanings");
@@ -135,8 +248,20 @@ public class TarotReading implements Serializable, Parcelable {
             }
         }
         reading.setDrawnCards(cardList);
+        reading.predictionText = json.optString("predictionText", null);
+        reading.predictionDeadlineMillis = json.optLong("predictionDeadlineMillis", 0);
+        reading.predictionConfidencePercent = json.optInt("predictionConfidencePercent", -1);
+        reading.predictionRecordedAtMillis = json.optLong("predictionRecordedAtMillis", 0);
+        reading.predictionOutcome = json.optString("predictionOutcome", OUTCOME_PENDING);
+        reading.predictionReviewNote = json.optString("predictionReviewNote", null);
+        reading.predictionReviewedAtMillis = json.optLong("predictionReviewedAtMillis", 0);
 
         return reading;
+    }
+
+    private static boolean isReviewOutcome(String outcome) {
+        return OUTCOME_OCCURRED.equals(outcome) || OUTCOME_NOT_OCCURRED.equals(outcome)
+                || OUTCOME_UNCLEAR.equals(outcome);
     }
 
     /**
@@ -210,6 +335,13 @@ public class TarotReading implements Serializable, Parcelable {
         dest.writeStringList(positionMeanings);
         dest.writeTypedList(drawnCards);
         dest.writeLong(timestamp);
+        dest.writeString(predictionText);
+        dest.writeLong(predictionDeadlineMillis);
+        dest.writeInt(predictionConfidencePercent);
+        dest.writeLong(predictionRecordedAtMillis);
+        dest.writeString(predictionOutcome);
+        dest.writeString(predictionReviewNote);
+        dest.writeLong(predictionReviewedAtMillis);
     }
 
     public static final Creator<TarotReading> CREATOR = new Creator<TarotReading>() {
