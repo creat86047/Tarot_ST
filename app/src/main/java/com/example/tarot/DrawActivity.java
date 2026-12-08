@@ -9,6 +9,7 @@ import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.example.tarot.data.TarotDeck;
 import com.example.tarot.model.TarotCard;
 import com.example.tarot.model.TarotReading;
 import com.example.tarot.viewmodel.ReadingSessionViewModel;
@@ -43,7 +44,7 @@ public class DrawActivity extends BaseActivity {
         String spreadName = getIntent().getStringExtra(ReadingSessionViewModel.EXTRA_SPREAD_NAME);
         List<String> positionMeanings = getIntent().getStringArrayListExtra(ReadingSessionViewModel.EXTRA_POSITIONS);
 
-        viewModel.initialize(question, spreadName, positionMeanings);
+        viewModel.initialize(question, spreadName, positionMeanings, TarotDeck.getAllCards(this));
 
         // Views Initialization
         tvDrawQuestion = findViewById(R.id.tv_draw_question);
@@ -67,7 +68,7 @@ public class DrawActivity extends BaseActivity {
         btnDrawCard.setOnClickListener(v -> drawNextCard());
 
         btnShuffleDeck.setOnClickListener(v -> {
-            viewModel.shuffle();
+            viewModel.shuffle(TarotDeck.getAllCards(this));
             updateUIStatus();
             drawnCardAdapter.updateData(viewModel.getPositionMeanings(), viewModel.getDrawnCards());
             Toast.makeText(this, "已重新打亂 78 張牌庫與重置抽牌狀態！", Toast.LENGTH_SHORT).show();

@@ -1,8 +1,9 @@
 package com.example.tarot;
 
-import com.example.tarot.data.TarotDeck;
 import com.example.tarot.model.TarotCard;
+import com.example.tarot.data.TarotDeck;
 
+import org.json.JSONException;
 import org.junit.Test;
 
 import java.util.HashSet;
@@ -19,8 +20,8 @@ public class TarotDeckTest {
 
     @Test
     public void createShuffledDeck_returnsAllCardsAsIndependentCopies() {
-        List<TarotCard> originalCards = TarotDeck.getAllCards();
-        List<TarotCard> shuffledCards = TarotDeck.createShuffledDeck();
+        List<TarotCard> originalCards = TarotTestData.loadDeck();
+        List<TarotCard> shuffledCards = TarotDeck.createShuffledDeck(originalCards);
         Set<Integer> cardIds = new HashSet<>();
 
         assertEquals(78, originalCards.size());
@@ -39,7 +40,7 @@ public class TarotDeckTest {
 
     @Test
     public void minorArcanaHaveCardSpecificMeanings() {
-        List<TarotCard> cards = TarotDeck.getAllCards();
+        List<TarotCard> cards = TarotTestData.loadDeck();
         Set<String> descriptions = new HashSet<>();
         Set<String> reversedDescriptions = new HashSet<>();
         for (int i = 22; i < cards.size(); i++) {
@@ -58,5 +59,40 @@ public class TarotDeckTest {
         assertTrue(cards.get(22).getDescription().contains("新火花"));
         assertTrue(cards.get(50).getDescription().contains("事實"));
         assertTrue(cards.get(64).getDescription().contains("工作"));
+    }
+
+    @Test
+    public void bundledCatalogHasExpectedRiderWaiteStyleStructure() {
+        List<TarotCard> cards = TarotTestData.loadDeck();
+        int major = 0;
+        int minor = 0;
+        int[] suitCounts = new int[4];
+        String[] suits = {"權杖", "聖盃", "寶劍", "錢幣"};
+
+        for (int i = 0; i < cards.size(); i++) {
+            TarotCard card = cards.get(i);
+            assertEquals("catalog IDs must be stable and contiguous", i, card.getId());
+            if ("大阿爾克那".equals(card.getArcana())) {
+                major++;
+            } else {
+                minor++;
+                for (int suit = 0; suit < suits.length; suit++) {
+                    if (suits[suit].equals(card.getSuit())) {
+                        suitCounts[suit]++;
+                    }
+                }
+            }
+        }
+
+        assertEquals(22, major);
+        assertEquals(56, minor);
+        for (int count : suitCounts) {
+            assertEquals(14, count);
+        }
+    }
+
+    @Test(expected = JSONException.class)
+    public void catalogParserRejectsUnknownSchemaVersion() throws JSONException {
+        TarotDeck.parseCatalog("{\"schemaVersion\":2,\"cards\":[]}");
     }
 }

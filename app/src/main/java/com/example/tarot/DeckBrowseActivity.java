@@ -24,7 +24,7 @@ public class DeckBrowseActivity extends BaseActivity {
         RecyclerView rvDeckCards = findViewById(R.id.rv_deck_cards);
         MaterialButton btnBackHome = findViewById(R.id.btn_back_home);
 
-        List<TarotCard> allCards = TarotDeck.getAllCards();
+        List<TarotCard> allCards = TarotDeck.getAllCards(this);
 
         // Create position meanings for library display
         List<String> libraryTitles = new java.util.ArrayList<>(allCards.size());

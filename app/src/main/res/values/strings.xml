@@ -35,4 +35,33 @@
     <string name="btn_share_report">分享/匯出文字報告</string>
     <string name="btn_new_reading">完成並開始新占卜</string>
     <string name="ai_prompt_notice">提示：複製 Prompt 後，可直接貼給 ChatGPT / Claude / DeepSeek 進行深度解牌。</string>
+    <string name="prediction_section_title">預測回看（選填）</string>
+    <string name="prediction_notice">先寫下可核對的預期與期限，之後再記錄結果。此功能是個人回看紀錄，不代表預測效度。</string>
+    <string name="prediction_text_hint">具體、可判定的預期（例如：某項已排定事件是否發生）</string>
+    <string name="prediction_deadline_choose">選擇回看日期</string>
+    <string name="prediction_confidence_hint" formatted="false">信心程度 0–100%（選填）</string>
+    <string name="prediction_save">鎖定預期紀錄</string>
+    <string name="prediction_saved_summary">已鎖定預期（%1$s；信心程度 %2$s；期限 %3$s）\n%4$s</string>
+    <string name="prediction_reviewed_state">已於 %1$s 回看：%2$s</string>
+    <string name="prediction_review_due">期限已到。請依照事前寫下的條件選擇結果；不確定也可以如實記錄。</string>
+    <string name="prediction_review_waiting">回看日期：%1$s。期限到達後才可提交結果。</string>
+    <string name="prediction_review_note_hint">結果依據或回看備註（選填）</string>
+    <string name="prediction_review_save">儲存回看結果</string>
+    <string name="prediction_outcome_occurred">發生</string>
+    <string name="prediction_outcome_not_occurred">未發生</string>
+    <string name="prediction_outcome_unclear">不確定／無法判定</string>
+    <string name="prediction_outcome_label_unclear">不確定／無法判定</string>
+    <string name="prediction_outcome_label_occurred">發生</string>
+    <string name="prediction_outcome_label_not_occurred">未發生</string>
+    <string name="prediction_error_empty">請先輸入可回看的預期</string>
+    <string name="prediction_error_deadline">請選擇未來的回看日期</string>
+    <string name="prediction_error_confidence">信心程度請輸入 0 至 100</string>
+    <string name="prediction_error_record">預期紀錄無法鎖定，請確認內容與日期</string>
+    <string name="prediction_error_save">儲存失敗，請稍後重試</string>
+    <string name="prediction_error_select_outcome">請選擇發生、未發生或不確定</string>
+    <string name="prediction_error_review">尚未到回看日期，或結果已經儲存</string>
+    <string name="prediction_error_review_save">儲存回看結果失敗</string>
+    <string name="prediction_saved_toast">已鎖定預期；回看前無法修改原文</string>
+    <string name="prediction_review_saved_toast">已儲存回看結果</string>
+    <string name="prediction_confidence_unknown">未填寫</string>
 </resources>

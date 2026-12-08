@@ -22,7 +22,8 @@ public class ReadingSessionViewModelTest {
     public void drawProgressIsRetainedAndDoesNotRedrawCards() {
         SavedStateHandle handle = new SavedStateHandle();
         ReadingSessionViewModel first = new ReadingSessionViewModel(handle);
-        first.initialize("工作方向", "三牌時間線", Arrays.asList("過去", "現在", "未來"));
+        first.initialize("工作方向", "三牌時間線", Arrays.asList("過去", "現在", "未來"),
+                TarotTestData.loadDeck());
 
         TarotCard firstCard = first.drawNextCard();
         assertNotNull(firstCard);
@@ -30,7 +31,8 @@ public class ReadingSessionViewModelTest {
         assertEquals(77, first.getRemainingCardCount());
 
         ReadingSessionViewModel restored = new ReadingSessionViewModel(handle);
-        restored.initialize("不要覆蓋已保存狀態", "其他牌陣", Arrays.asList("新位置"));
+        restored.initialize("不要覆蓋已保存狀態", "其他牌陣", Arrays.asList("新位置"),
+                TarotTestData.loadDeck());
 
         assertEquals("工作方向", restored.getQuestion());
         assertEquals(Arrays.asList("過去", "現在", "未來"), restored.getPositionMeanings());
@@ -56,10 +58,10 @@ public class ReadingSessionViewModelTest {
     @Test
     public void shuffleClearsDrawnCardsAndRestoresFullDeck() {
         ReadingSessionViewModel viewModel = new ReadingSessionViewModel(new SavedStateHandle());
-        viewModel.initialize("問題", "單牌", Arrays.asList("指引"));
+        viewModel.initialize("問題", "單牌", Arrays.asList("指引"), TarotTestData.loadDeck());
         viewModel.drawNextCard();
 
-        viewModel.shuffle();
+        viewModel.shuffle(TarotTestData.loadDeck());
 
         assertTrue(viewModel.getDrawnCards().isEmpty());
         assertEquals(0, viewModel.getCurrentDrawIndex());

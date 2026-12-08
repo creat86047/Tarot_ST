@@ -31,7 +31,8 @@ public class ReadingSessionViewModel extends ViewModel {
     }
 
     /** 初始化抽牌工作階段；已儲存狀態為優先 */
-    public void initialize(String question, String spreadName, List<String> positionMeanings) {
+    public void initialize(String question, String spreadName, List<String> positionMeanings,
+                           List<TarotCard> deckDefinitions) {
         if (Boolean.TRUE.equals(state.get(STATE_INITIALIZED))
                 && getSavedPositions() != null
                 && getSavedCards(STATE_REMAINING_CARDS) != null
@@ -52,7 +53,7 @@ public class ReadingSessionViewModel extends ViewModel {
         state.set(STATE_SPREAD_NAME, spreadName);
         state.set(STATE_POSITIONS, safePositions);
         state.set(STATE_INITIALIZED, true);
-        shuffle();
+        shuffle(deckDefinitions);
     }
 
     public String getQuestion() {
@@ -105,8 +106,8 @@ public class ReadingSessionViewModel extends ViewModel {
         return card;
     }
 
-    public void shuffle() {
-        state.set(STATE_REMAINING_CARDS, new ArrayList<>(TarotDeck.createShuffledDeck()));
+    public void shuffle(List<TarotCard> deckDefinitions) {
+        state.set(STATE_REMAINING_CARDS, new ArrayList<>(TarotDeck.createShuffledDeck(deckDefinitions)));
         state.set(STATE_DRAWN_CARDS, new ArrayList<TarotCard>());
     }
 
