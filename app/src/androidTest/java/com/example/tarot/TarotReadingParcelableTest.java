@@ -38,6 +38,7 @@ public class TarotReadingParcelableTest {
 
             assertEquals(original.getQuestion(), restored.getQuestion());
             assertEquals(original.getSpreadName(), restored.getSpreadName());
+            assertEquals(original.getReadingId(), restored.getReadingId());
             assertEquals(original.getPositionMeanings(), restored.getPositionMeanings());
             assertEquals(1, restored.getDrawnCards().size());
             assertEquals(card.getId(), restored.getDrawnCards().get(0).getId());

@@ -32,6 +32,10 @@ public class ReportViewModel extends ViewModel {
         return state.get(STATE_READING);
     }
 
+    public void replaceReading(TarotReading reading) {
+        state.set(STATE_READING, reading);
+    }
+
     public String generatePrompt() {
         TarotReading reading = getReading();
         return reading == null ? null : reading.generateAIPrompt();

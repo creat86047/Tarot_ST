@@ -90,7 +90,7 @@ public class HistoryActivity extends BaseActivity {
 
             @Override
             public void onDeleteClick(TarotReading reading) {
-                historyHelper.deleteReading(reading.getTimestamp());
+                historyHelper.deleteReading(reading.getReadingId());
                 loadHistory();
                 Toast.makeText(HistoryActivity.this, "已刪除該筆占卜紀錄", Toast.LENGTH_SHORT).show();
             }

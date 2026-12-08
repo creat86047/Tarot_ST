@@ -92,6 +92,7 @@ public class TarotReadingTest {
         reading.recordPredictionOutcome(TarotReading.OUTCOME_UNCLEAR, "無法取得結果證據", 10_000L);
 
         TarotReading restored = TarotReading.fromJSONObject(reading.toJSONObject());
+        assertEquals(reading.getReadingId(), restored.getReadingId());
         assertEquals(reading.getPredictionText(), restored.getPredictionText());
         assertEquals(reading.getPredictionOutcome(), restored.getPredictionOutcome());
         assertEquals(reading.getPredictionReviewNote(), restored.getPredictionReviewNote());

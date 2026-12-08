@@ -6,6 +6,8 @@ import android.content.Context;
 import android.content.Intent;
 import android.app.DatePickerDialog;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.view.View;
 import android.widget.EditText;
 import android.widget.LinearLayout;
@@ -51,6 +53,13 @@ public class ReportActivity extends BaseActivity {
     private MaterialButton btnSavePredictionReview;
     private HistoryHelper historyHelper;
     private long selectedPredictionDeadlineMillis;
+    private final Handler mainHandler = new Handler(Looper.getMainLooper());
+    private final Runnable deadlineRefresh = () -> {
+        if (viewModel != null && predictionTrackingLayout != null) {
+            TarotReading reading = viewModel.getReading();
+            if (reading != null) renderPredictionTracking(reading);
+        }
+    };
 
     private ReportViewModel viewModel;
 
@@ -105,7 +114,7 @@ public class ReportActivity extends BaseActivity {
         if (reading != null) {
             // 如果不是從歷史紀錄打開，則自動存入資料庫
             if (!isFromHistory) {
-                historyHelper.saveOrUpdateReading(reading);
+                historyHelper.insertReadingIfAbsent(reading);
             }
 
             tvReportQuestion.setText("占卜問題：" + reading.getQuestion());
@@ -152,6 +161,21 @@ public class ReportActivity extends BaseActivity {
     protected void onSaveInstanceState(Bundle outState) {
         outState.putLong("prediction.deadline", selectedPredictionDeadlineMillis);
         super.onSaveInstanceState(outState);
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        TarotReading reading = viewModel == null ? null : viewModel.getReading();
+        if (reading != null && predictionTrackingLayout != null) {
+            renderPredictionTracking(reading);
+        }
+    }
+
+    @Override
+    protected void onPause() {
+        mainHandler.removeCallbacks(deadlineRefresh);
+        super.onPause();
     }
 
     @Override
@@ -215,8 +239,9 @@ public class ReportActivity extends BaseActivity {
             Toast.makeText(this, R.string.prediction_error_record, Toast.LENGTH_SHORT).show();
             return;
         }
-        if (!historyHelper.saveOrUpdateReading(reading)) {
+        if (!historyHelper.updatePrediction(reading)) {
             reading.clearUnreviewedPrediction();
+            syncReadingFromHistory(reading);
             Toast.makeText(this, R.string.prediction_error_save, Toast.LENGTH_SHORT).show();
             return;
         }
@@ -247,8 +272,9 @@ public class ReportActivity extends BaseActivity {
             Toast.makeText(this, R.string.prediction_error_review, Toast.LENGTH_SHORT).show();
             return;
         }
-        if (!historyHelper.saveOrUpdateReading(reading)) {
+        if (!historyHelper.updatePrediction(reading)) {
             reading.clearUnpersistedPredictionReview();
+            syncReadingFromHistory(reading);
             Toast.makeText(this, R.string.prediction_error_review_save, Toast.LENGTH_SHORT).show();
             return;
         }
@@ -262,6 +288,7 @@ public class ReportActivity extends BaseActivity {
         tvPredictionSaved.setVisibility(hasPrediction ? View.VISIBLE : View.GONE);
         predictionReviewLayout.setVisibility(hasPrediction ? View.VISIBLE : View.GONE);
         if (!hasPrediction) {
+            mainHandler.removeCallbacks(deadlineRefresh);
             if (selectedPredictionDeadlineMillis > 0) {
                 btnPredictionDeadline.setText(formatDate(selectedPredictionDeadlineMillis));
             }
@@ -289,6 +316,19 @@ public class ReportActivity extends BaseActivity {
         }
 
         setReviewControlsEnabled(!reviewed && deadlinePassed);
+        mainHandler.removeCallbacks(deadlineRefresh);
+        if (!reviewed && !deadlinePassed) {
+            long remainingMillis = reading.getPredictionDeadlineMillis() - System.currentTimeMillis();
+            mainHandler.postDelayed(deadlineRefresh, Math.min(remainingMillis, Integer.MAX_VALUE));
+        }
+    }
+
+    private void syncReadingFromHistory(TarotReading attemptedReading) {
+        TarotReading persistedReading = historyHelper.getReadingById(attemptedReading.getReadingId());
+        if (persistedReading != null) {
+            viewModel.replaceReading(persistedReading);
+            renderPredictionTracking(persistedReading);
+        }
     }
 
     private void setReviewControlsEnabled(boolean enabled) {

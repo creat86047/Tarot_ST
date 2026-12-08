@@ -10,6 +10,7 @@ import org.json.JSONObject;
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.UUID;
 
 public class TarotReading implements Serializable, Parcelable {
     public static final String OUTCOME_PENDING = "pending";
@@ -19,6 +20,7 @@ public class TarotReading implements Serializable, Parcelable {
 
     private String question;
     private String spreadName;
+    private String readingId;
     private List<String> positionMeanings;
     private List<TarotCard> drawnCards;
     private long timestamp;
@@ -43,11 +45,16 @@ public class TarotReading implements Serializable, Parcelable {
         predictionOutcome = in.readString();
         predictionReviewNote = in.readString();
         predictionReviewedAtMillis = in.readLong();
+        readingId = in.dataAvail() > 0 ? in.readString() : null;
+        if (readingId == null || readingId.trim().isEmpty()) {
+            readingId = UUID.randomUUID().toString();
+        }
     }
 
     public TarotReading(String question, String spreadName, List<String> positionMeanings) {
         this.question = question;
         this.spreadName = spreadName;
+        this.readingId = UUID.randomUUID().toString();
         this.positionMeanings = positionMeanings != null ? positionMeanings : new ArrayList<>();
         this.drawnCards = new ArrayList<>();
         this.timestamp = System.currentTimeMillis();
@@ -55,6 +62,11 @@ public class TarotReading implements Serializable, Parcelable {
 
     public String getQuestion() {
         return question;
+    }
+
+    /** Stable identity for this reading; unlike the creation timestamp, it is unique. */
+    public String getReadingId() {
+        return readingId;
     }
 
     public void setQuestion(String question) {
@@ -195,6 +207,7 @@ public class TarotReading implements Serializable, Parcelable {
         JSONObject json = new JSONObject();
         json.put("question", question);
         json.put("spreadName", spreadName);
+        json.put("readingId", readingId);
         json.put("timestamp", timestamp);
         json.put("predictionText", predictionText);
         json.put("predictionDeadlineMillis", predictionDeadlineMillis);
@@ -236,6 +249,10 @@ public class TarotReading implements Serializable, Parcelable {
         }
 
         TarotReading reading = new TarotReading(question, spreadName, posList);
+        String savedReadingId = json.optString("readingId", "");
+        if (!savedReadingId.trim().isEmpty()) {
+            reading.readingId = savedReadingId;
+        }
         if (json.has("timestamp")) {
             reading.setTimestamp(json.getLong("timestamp"));
         }
@@ -342,6 +359,7 @@ public class TarotReading implements Serializable, Parcelable {
         dest.writeString(predictionOutcome);
         dest.writeString(predictionReviewNote);
         dest.writeLong(predictionReviewedAtMillis);
+        dest.writeString(readingId);
     }
 
     public static final Creator<TarotReading> CREATOR = new Creator<TarotReading>() {
