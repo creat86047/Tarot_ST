@@ -39,4 +39,20 @@ public class TarotReadingTest {
         assertTrue(prompt.contains("未指定"));
         assertFalse(prompt.contains("null"));
     }
+
+    @Test
+    public void generateAIPrompt_framesReadingAsReflectionAndAvoidsUndrawnTowerNarrative() {
+        TarotReading reading = new TarotReading("近期工作方向？", "單牌指引",
+                Collections.singletonList("當前課題"));
+        reading.addDrawnCard(new TarotCard(0, "愚者", "The Fool", "大阿爾克那", "主牌",
+                "新的開始", "魯莽", "開啟新旅程。"));
+
+        String prompt = reading.generateAIPrompt();
+
+        assertTrue(prompt.contains("不是經驗驗證的預測"));
+        assertTrue(prompt.contains("可能的發展方向"));
+        assertTrue(prompt.contains("不要引入本次沒有抽到的牌"));
+        assertFalse("an undrawn Tower must not be injected into every reading", prompt.contains("高塔"));
+        assertFalse(prompt.contains("具體精準"));
+    }
 }

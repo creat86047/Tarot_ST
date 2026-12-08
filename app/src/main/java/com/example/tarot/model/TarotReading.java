@@ -140,21 +140,21 @@ public class TarotReading implements Serializable, Parcelable {
     }
 
     /**
-     * 產生高質量的 AI 解牌 Prompt (供 ChatGPT / Claude / Gemini / DeepSeek 等使用)
+     * 產生以象徵解讀與反思為主的 Prompt。實際解讀由使用者選擇的外部模型完成。
      */
     public String generateAIPrompt() {
         List<TarotCard> cards = drawnCards != null ? drawnCards : new ArrayList<>();
         List<String> positions = positionMeanings != null ? positionMeanings : new ArrayList<>();
         StringBuilder sb = new StringBuilder();
-        sb.append("你是一位經驗豐富、直覺敏銳且具備深厚象徵學底蘊的專業塔羅牌解牌大師。\n");
-        sb.append("請針對以下「塔羅高塔玩家報告」的占卜紀錄進行深度且具體精準的解析與指引：\n\n");
+        sb.append("你是一位以塔羅象徵為素材的反思引導助手。請協助整理可能的觀點，而非宣稱能讀取事實或確定未來。\n");
+        sb.append("以下內容是牌面資料與位置設定；實際解讀屬於象徵性詮釋，不是經驗證的預測。請保持清楚、溫和與可操作。\n\n");
         
         sb.append("【占卜問題】：").append(question == null || question.trim().isEmpty()
                 ? "（未指定問題，請綜合當前能量狀態解析）" : question).append("\n");
         sb.append("【牌陣類別】：").append(spreadName == null ? "未指定" : spreadName).append("\n\n");
 
         sb.append("----------------------------------------\n");
-        sb.append("【抽牌結果與位置象徵意涵】：\n");
+        sb.append("【抽牌資料（事實）】：\n");
 
         for (int i = 0; i < cards.size(); i++) {
             TarotCard card = cards.get(i);
@@ -188,11 +188,12 @@ public class TarotReading implements Serializable, Parcelable {
         sb.append(" - 正位/逆位比例：正位 ").append(uprightCount).append(" 張 / 逆位 ").append(reversedCount).append(" 張\n");
         sb.append(" - 大牌/小牌比例：大阿爾克那 ").append(majorCount).append(" 張 / 小阿爾克那 ").append(minorCount).append(" 張\n\n");
 
-        sb.append("【解牌要求】：\n");
-        sb.append("1. 請個別解析每一張牌在其指定位置所傳達的訊息與內在動機。\n");
-        sb.append("2. 請進行跨牌之間的綜合分析，探討牌卡間的能量流動、正逆位平衡與核心課題。\n");
-        sb.append("3. 請特別針對「高塔（Tower）」般的突發轉機、突破口與潛在盲點給予醒悟與建議。\n");
-        sb.append("4. 給予問卜者溫暖、有建設性且可操作的行動方案建議。\n");
+        sb.append("【解讀原則】：\n");
+        sb.append("1. 依照實際抽到的牌、正逆位與牌陣位置討論；不要引入本次沒有抽到的牌或預設故事。\n");
+        sb.append("2. 把牌義當作反思線索，提供可能的解釋與替代觀點，不要把推測寫成已知事實。\n");
+        sb.append("3. 若位置涉及未來，請表述為可能的發展方向，而非必然發生的結果、日期或他人意圖。\n");
+        sb.append("4. 將可觀察到的牌面資料與詮釋分開；指出不確定之處，避免醫療、法律或財務上的診斷與保證。\n");
+        sb.append("5. 以問句或可行選項引導自我反思，並提供由問卜者可掌握的下一步。\n");
 
         return sb.toString();
     }
