@@ -275,11 +275,11 @@ public class TarotReading implements Serializable, Parcelable {
         sb.append("以下內容是牌面資料與位置設定；實際解讀屬於象徵性詮釋，不是經驗證的預測。請保持清楚、溫和與可操作。\n\n");
         
         sb.append("【占卜問題】：").append(question == null || question.trim().isEmpty()
-                ? "（未指定問題，請綜合當前能量狀態解析）" : question).append("\n");
+                ? "（未提供問題。請只提供通用的反思提問，不替問卜者補造個人背景。）" : question).append("\n");
         sb.append("【牌陣類別】：").append(spreadName == null ? "未指定" : spreadName).append("\n\n");
 
         sb.append("----------------------------------------\n");
-        sb.append("【抽牌資料（事實）】：\n");
+        sb.append("【抽牌紀錄與牌義參考】：\n");
 
         for (int i = 0; i < cards.size(); i++) {
             TarotCard card = cards.get(i);
@@ -289,11 +289,11 @@ public class TarotReading implements Serializable, Parcelable {
             String position = (i < positions.size()) ? positions.get(i) : ("位置 " + (i + 1));
             
             sb.append("\n▶ 第 ").append(i + 1).append(" 張牌 — 【").append(position).append("】\n");
-            sb.append("   - 牌名：").append(card.getName()).append(" (").append(card.getEnglishName()).append(")\n");
-            sb.append("   - 狀態：").append(card.getOrientationText()).append("\n");
-            sb.append("   - 類別/元素：").append(card.getArcana()).append(" / ").append(card.getSuit()).append("\n");
-            sb.append("   - 當前關鍵字：").append(card.getCurrentKeywords()).append("\n");
-            sb.append("   - 核心牌義：").append(card.getCurrentDescription()).append("\n");
+            sb.append("   - 抽牌紀錄：").append(card.getName()).append(" (").append(card.getEnglishName()).append(")，")
+                    .append(card.getOrientationText()).append("，").append(card.getArcana()).append(" / ")
+                    .append(card.getSuit()).append("\n");
+            sb.append("   - 本專案牌義摘要（象徵性參考）：").append(card.getCurrentKeywords()).append("；")
+                    .append(card.getCurrentDescription()).append("\n");
         }
 
         sb.append("\n----------------------------------------\n");

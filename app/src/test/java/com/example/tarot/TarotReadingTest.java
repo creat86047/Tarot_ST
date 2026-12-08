@@ -30,6 +30,8 @@ public class TarotReadingTest {
         assertTrue(prompt.contains("抗拒變革"));
         assertTrue(prompt.contains("逆位"));
         assertTrue(prompt.contains("先承認抗拒"));
+        assertTrue(prompt.contains("抽牌紀錄"));
+        assertTrue(prompt.contains("本專案牌義摘要（象徵性參考）"));
     }
 
     @Test
@@ -37,7 +39,8 @@ public class TarotReadingTest {
         TarotReading reading = new TarotReading(null, null, null);
         String prompt = reading.generateAIPrompt();
 
-        assertTrue(prompt.contains("未指定問題"));
+        assertTrue(prompt.contains("未提供問題"));
+        assertTrue(prompt.contains("不替問卜者補造個人背景"));
         assertTrue(prompt.contains("未指定"));
         assertFalse(prompt.contains("null"));
     }
