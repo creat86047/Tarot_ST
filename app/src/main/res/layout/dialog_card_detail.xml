@@ -27,6 +27,9 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
             android:text="逆位 (Reversed)"
+            android:textColor="@color/white"
+            android:textSize="15sp"
+            android:textStyle="bold"
             android:paddingHorizontal="14dp"
             android:paddingVertical="5dp"
             android:background="@color/tarot_reversed_crimson" />
@@ -87,7 +90,11 @@
             android:layout_width="match_parent"
             android:layout_height="52dp"
             android:layout_marginTop="18dp"
-            android:text="關閉" />
+            android:text="關閉"
+            android:textColor="@color/black"
+            android:textSize="17sp"
+            android:textStyle="bold"
+            android:backgroundTint="@color/tarot_gold_accent" />
 
     </LinearLayout>
 </ScrollView>

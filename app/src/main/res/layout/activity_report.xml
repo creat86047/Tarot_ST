@@ -113,7 +113,11 @@
             style="@style/Widget.Tarot.Button.PrimaryProminent"
             android:layout_width="match_parent"
             android:layout_height="52dp"
-            android:text="@string/btn_copy_ai_prompt" />
+            android:text="@string/btn_copy_ai_prompt"
+            android:textColor="@color/black"
+            android:textSize="17sp"
+            android:textStyle="bold"
+            android:backgroundTint="@color/tarot_gold_accent" />
 
         <LinearLayout
             android:layout_width="match_parent"

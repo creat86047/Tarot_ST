@@ -66,7 +66,11 @@
             android:layout_width="0dp"
             android:layout_height="52dp"
             android:layout_weight="1"
-            android:text="@string/btn_draw_card" />
+            android:text="@string/btn_draw_card"
+            android:textColor="@color/black"
+            android:textSize="17sp"
+            android:textStyle="bold"
+            android:backgroundTint="@color/tarot_gold_accent" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btn_shuffle_deck"
@@ -93,6 +97,10 @@
         android:layout_height="56dp"
         android:layout_marginTop="12dp"
         android:enabled="false"
-        android:text="@string/btn_view_report" />
+        android:text="@string/btn_view_report"
+        android:textColor="@color/black"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        android:backgroundTint="@color/tarot_gold_accent" />
 
 </LinearLayout>
