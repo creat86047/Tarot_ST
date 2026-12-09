@@ -4,7 +4,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:background="@color/tarot_bg_dark"
+    android:background="@color/tarot_background"
     android:padding="16dp">
 
     <!-- Universal Top Header Bar -->
@@ -25,7 +25,7 @@
         android:layout_marginTop="4dp"
         android:text="包含 22 張大阿爾克那與 56 張小阿爾克那（權杖/聖盃/寶劍/錢幣）"
         android:textColor="@color/tarot_text_secondary"
-        android:textSize="12sp" />
+        android:textSize="14sp" />
 
     <!-- RecyclerView for 78 Cards -->
     <androidx.recyclerview.widget.RecyclerView
@@ -44,6 +44,6 @@
         android:textColor="@color/black"
         android:textSize="16sp"
         android:textStyle="bold"
-        android:backgroundTint="@color/tarot_gold_accent" />
+        android:backgroundTint="@color/tarot_gold_button" />
 
 </LinearLayout>

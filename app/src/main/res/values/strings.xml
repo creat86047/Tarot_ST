@@ -5,7 +5,19 @@
     <string name="app_subtitle">78張傳統塔羅 • 隨機正逆位 • 鎖定抽牌 • AI解牌導出</string>
     <string name="start_reading">開始全新占卜</string>
     <string name="browse_deck">檢視牌庫</string>
+    <string name="open_settings">設定</string>
     <string name="about_app">使用說明與 AI Prompt 簡介</string>
+
+    <!-- Settings -->
+    <string name="title_settings">使用者設定</string>
+    <string name="label_color_mode">介面外觀</string>
+    <string name="mode_day">日間模式</string>
+    <string name="mode_night">夜間模式</string>
+    <string name="label_font_size">字體大小基準</string>
+    <string name="font_size_value">%1$d sp</string>
+    <string name="font_size_hint">使用 + / - 調整字體基準（12–16 sp）；系統字體放大設定仍會保留。</string>
+    <string name="decrease_font_size">縮小字體</string>
+    <string name="increase_font_size">放大字體</string>
 
     <!-- Setup -->
     <string name="title_setup">占卜問題與牌陣設定</string>

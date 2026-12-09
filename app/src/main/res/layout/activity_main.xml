@@ -3,7 +3,7 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/tarot_bg_dark"
+    android:background="@color/tarot_background"
     android:fillViewport="true">
 
     <LinearLayout
@@ -42,7 +42,7 @@
             android:layout_marginTop="8dp"
             android:text="@string/app_subtitle"
             android:textColor="@color/tarot_text_secondary"
-            android:textSize="13sp"
+            android:textSize="14sp"
             android:gravity="center" />
 
         <View
@@ -60,7 +60,7 @@
             android:textColor="@color/black"
             android:textSize="18sp"
             android:textStyle="bold"
-            android:backgroundTint="@color/tarot_gold_accent" />
+            android:backgroundTint="@color/tarot_gold_button" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btn_browse_deck"
@@ -71,6 +71,16 @@
             android:textColor="@color/tarot_text_primary"
             android:textSize="16sp"
             android:backgroundTint="@color/tarot_surface" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_settings"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginTop="12dp"
+            android:text="@string/open_settings"
+            android:textColor="@color/tarot_text_primary"
+            android:textSize="16sp"
+            android:backgroundTint="@color/tarot_surface_variant" />
 
     </LinearLayout>
 </ScrollView>

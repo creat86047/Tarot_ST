@@ -28,7 +28,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
             android:text="逆位 (Reversed)"
-            android:textColor="@color/white"
+            android:textColor="@color/tarot_status_text"
             android:textSize="15sp"
             android:textStyle="bold"
             android:paddingHorizontal="14dp"
@@ -98,7 +98,7 @@
             android:textColor="@color/black"
             android:textSize="17sp"
             android:textStyle="bold"
-            android:backgroundTint="@color/tarot_gold_accent" />
+            android:backgroundTint="@color/tarot_gold_button" />
 
     </LinearLayout>
 </ScrollView>

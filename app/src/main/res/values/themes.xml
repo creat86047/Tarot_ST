@@ -1,26 +1,25 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
+<resources>
     <style name="Base.Theme.Tarot" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Mystic Dark theme colors -->
-        <item name="android:windowBackground">@color/tarot_bg_dark</item>
+        <item name="android:windowBackground">@color/tarot_background</item>
         <item name="colorPrimary">@color/tarot_purple_primary</item>
+        <item name="colorOnPrimary">@color/white</item>
         <item name="colorSecondary">@color/tarot_gold_accent</item>
+        <item name="colorOnSecondary">@color/tarot_on_secondary</item>
         <item name="colorSurface">@color/tarot_surface</item>
         <item name="android:textColorPrimary">@color/tarot_text_primary</item>
         <item name="android:textColorSecondary">@color/tarot_text_secondary</item>
-        <item name="android:statusBarColor">@color/tarot_bg_dark</item>
+        <item name="android:statusBarColor">@color/tarot_background</item>
+        <item name="android:navigationBarColor">@color/tarot_background</item>
+        <item name="android:windowLightStatusBar">@bool/light_system_bars</item>
+        <item name="android:windowLightNavigationBar">@bool/light_system_bars</item>
 
-        <!-- Dialog Styling -->
         <item name="alertDialogTheme">@style/Theme.Tarot.Dialog</item>
-
-        <!-- Material Components styling -->
         <item name="materialAlertDialogTheme">@style/Theme.Tarot.Dialog</item>
     </style>
 
     <style name="Theme.Tarot" parent="Base.Theme.Tarot" />
 
-    <!-- Custom Dark Purple Dialog Theme -->
     <style name="Theme.Tarot.Dialog" parent="ThemeOverlay.Material3.MaterialAlertDialog">
         <item name="android:background">@color/tarot_surface</item>
         <item name="colorSurface">@color/tarot_surface</item>

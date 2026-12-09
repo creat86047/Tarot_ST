@@ -21,6 +21,7 @@ public class MainActivity extends BaseActivity {
 
         MaterialButton btnStartReading = findViewById(R.id.btn_start_reading);
         MaterialButton btnBrowseDeck = findViewById(R.id.btn_browse_deck);
+        MaterialButton btnSettings = findViewById(R.id.btn_settings);
 
         btnStartReading.setOnClickListener(v -> {
             Intent intent = new Intent(MainActivity.this, SetupActivity.class);
@@ -31,6 +32,9 @@ public class MainActivity extends BaseActivity {
             Intent intent = new Intent(MainActivity.this, DeckBrowseActivity.class);
             startActivity(intent);
         });
+
+        btnSettings.setOnClickListener(v ->
+                startActivity(new Intent(MainActivity.this, SettingsActivity.class)));
 
         // 檢查是否為首次使用，如果是則自動彈窗顯示系統特色與說明
         checkFirstLaunch();

@@ -1,5 +1,7 @@
 package com.example.tarot;
 
+import android.content.Context;
+import android.content.res.Configuration;
 import android.content.Intent;
 import android.graphics.drawable.ColorDrawable;
 import android.os.Bundle;
@@ -10,6 +12,7 @@ import android.widget.TextView;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AlertDialog;
+import androidx.appcompat.app.AppCompatDelegate;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
 import androidx.core.graphics.Insets;
@@ -21,10 +24,30 @@ import androidx.core.view.WindowInsetsCompat;
  */
 public abstract class BaseActivity extends AppCompatActivity {
 
+    private int appliedFontSize = UiPreferences.DEFAULT_FONT_SIZE;
+
+    @Override
+    protected void attachBaseContext(Context newBase) {
+        appliedFontSize = UiPreferences.getFontSize(newBase);
+        Configuration configuration = new Configuration(newBase.getResources().getConfiguration());
+        configuration.fontScale *= appliedFontSize / (float) UiPreferences.DEFAULT_FONT_SIZE;
+        super.attachBaseContext(newBase.createConfigurationContext(configuration));
+    }
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        AppCompatDelegate.setDefaultNightMode(UiPreferences.isNightMode(this)
+                ? AppCompatDelegate.MODE_NIGHT_YES : AppCompatDelegate.MODE_NIGHT_NO);
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        if (appliedFontSize != UiPreferences.getFontSize(this)) {
+            recreate();
+        }
     }
 
     /**
@@ -89,14 +112,14 @@ public abstract class BaseActivity extends AppCompatActivity {
                         "2. 隨機正逆位與動態洗牌：每次抽牌前皆進行亂序混合，正逆位機率各為 50%。\n\n" +
                         "3. 卡牌抽畢鎖定機制：每一張牌被抽出後即刻【鎖定】，不可人為更換，保持占卜當下的直覺與專一性。\n\n" +
                         "4. 自訂第1張~最後一張位置意涵：預設多款經典牌陣（單牌、時間線、四要素、高塔突破陣），並支援完全自訂各位置定義。\n\n" +
-                        "5. AI 解牌 Prompt 匯出：抽牌完成後自動生成高品質 Prompt，可一鍵複製給 ChatGPT、Claude 或 DeepSeek 進行多層次深度解牌與高塔警訊剖析。\n\n" +
-                        "6. 輕量離線，隱私安全：不需預先儲存遊戲或歷史資料庫，退遊戲即清理，專注於當下占卜與文字報告產出。")
+                        "5. AI 解牌 Prompt 匯出：App 只產生牌面報告與可複製 Prompt，不會自行連接 AI；使用者可自行貼給選擇的 AI 服務，外部服務如何處理內容依其政策為準。\n\n" +
+                        "6. 離線與隱私：抽牌與牌義瀏覽在裝置上進行；完成的占卜報告會保存在本機歷史紀錄，可由使用者刪除。")
                 .setPositiveButton("我知道了", (d, which) -> d.dismiss())
                 .create();
 
         dialog.show();
 
-        // 確保彈窗背景為深紫色，文字為白色與金黃色，與整體神秘暗色系 UI 保持統一
+        // Use theme-aware colors so the dialog follows the selected appearance.
         if (dialog.getWindow() != null) {
             dialog.getWindow().setBackgroundDrawable(new ColorDrawable(
                     ContextCompat.getColor(this, R.color.tarot_surface)));

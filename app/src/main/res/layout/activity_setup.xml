@@ -5,7 +5,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:background="@color/tarot_bg_dark"
+    android:background="@color/tarot_background"
     android:padding="16dp">
 
     <!-- Universal Top Header Bar -->
@@ -164,6 +164,6 @@
         android:textColor="@color/black"
         android:textSize="19sp"
         android:textStyle="bold"
-        android:backgroundTint="@color/tarot_gold_accent" />
+        android:backgroundTint="@color/tarot_gold_button" />
 
 </LinearLayout>
