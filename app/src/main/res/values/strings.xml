@@ -8,6 +8,25 @@
     <string name="open_settings">設定</string>
     <string name="about_app">使用說明與 AI Prompt 簡介</string>
 
+    <!-- Settings -->
+    <string name="settings_title">設定</string>
+    <string name="settings_appearance_title">深淺模式</string>
+    <string name="settings_mode_day">日間模式</string>
+    <string name="settings_mode_night">夜間模式（預設）</string>
+    <string name="settings_deck_title">牌面主題</string>
+    <string name="settings_deck_classic">第一副（傳統經典）</string>
+    <string name="settings_deck_second">第二副（風格牌組）</string>
+    <string name="settings_preview_deck">預覽目前牌面</string>
+    <string name="settings_font_title">字體大小縮放</string>
+    <string name="font_size_value">基準尺寸：%1$d sp</string>
+
+    <!-- Deck Preview -->
+    <string name="title_deck_preview">預覽目前牌面</string>
+    <string name="subtitle_deck_preview">目前選用：「%1$s」共 78 張牌</string>
+    <string name="deck_classic">第一副（傳統經典）</string>
+    <string name="deck_second">第二副（風格牌組）</string>
+    <string name="back_to_settings">返回設定</string>
+
     <!-- Setup -->
     <string name="title_setup">占卜問題與牌陣設定</string>
     <string name="label_question">請輸入您想探索的問題：</string>

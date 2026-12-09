@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/tarot_background"
+    android:padding="16dp">
+
+    <!-- Universal Top Header Bar -->
+    <include layout="@layout/layout_top_header" />
+
+    <!-- Header -->
+    <TextView
+        style="@style/TextAppearance.Tarot.ScreenTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/settings_title" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:layout_marginTop="12dp"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <!-- Day / Night Theme Setting -->
+            <TextView
+                style="@style/TextAppearance.Tarot.SectionTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="@string/settings_appearance_title" />
+
+            <RadioGroup
+                android:id="@+id/radio_group_color_mode"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="@color/tarot_surface"
+                android:padding="8dp">
+
+                <RadioButton
+                    android:id="@+id/radio_night_mode"
+                    style="@style/TextAppearance.Tarot.Heading"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:padding="8dp"
+                    android:text="@string/settings_mode_night" />
+
+                <RadioButton
+                    android:id="@+id/radio_day_mode"
+                    style="@style/TextAppearance.Tarot.Heading"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:padding="8dp"
+                    android:text="@string/settings_mode_day" />
+            </RadioGroup>
+
+            <!-- Card Deck Selection -->
+            <TextView
+                style="@style/TextAppearance.Tarot.SectionTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:text="@string/settings_deck_title" />
+
+            <RadioGroup
+                android:id="@+id/radio_group_card_deck"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="@color/tarot_surface"
+                android:padding="8dp">
+
+                <RadioButton
+                    android:id="@+id/radio_deck_classic"
+                    style="@style/TextAppearance.Tarot.Heading"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:padding="8dp"
+                    android:text="@string/settings_deck_classic" />
+
+                <RadioButton
+                    android:id="@+id/radio_deck_second"
+                    style="@style/TextAppearance.Tarot.Heading"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:padding="8dp"
+                    android:text="@string/settings_deck_second" />
+            </RadioGroup>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_preview_deck"
+                style="@style/Widget.Tarot.Button.Secondary"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:layout_marginTop="12dp"
+                android:text="@string/settings_preview_deck" />
+
+            <!-- Font Size Adjust Setting -->
+            <TextView
+                style="@style/TextAppearance.Tarot.SectionTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:text="@string/settings_font_title" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="@color/tarot_surface"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:padding="12dp">
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btn_font_decrease"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:backgroundTint="@color/tarot_surface_variant"
+                    android:gravity="center"
+                    android:insetTop="0dp"
+                    android:insetBottom="0dp"
+                    android:padding="0dp"
+                    android:text="-"
+                    android:textColor="@color/tarot_gold_accent"
+                    android:textSize="22sp"
+                    android:textStyle="bold"
+                    app:cornerRadius="24dp" />
+
+                <TextView
+                    android:id="@+id/tv_font_size"
+                    style="@style/TextAppearance.Tarot.Heading"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:gravity="center"
+                    android:text="基準尺寸：14 sp" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btn_font_increase"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:backgroundTint="@color/tarot_surface_variant"
+                    android:gravity="center"
+                    android:insetTop="0dp"
+                    android:insetBottom="0dp"
+                    android:padding="0dp"
+                    android:text="+"
+                    android:textColor="@color/tarot_gold_accent"
+                    android:textSize="22sp"
+                    android:textStyle="bold"
+                    app:cornerRadius="24dp" />
+            </LinearLayout>
+
+        </LinearLayout>
+    </ScrollView>
+
+</LinearLayout>
