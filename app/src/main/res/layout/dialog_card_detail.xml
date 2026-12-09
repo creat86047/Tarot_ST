@@ -14,35 +14,30 @@
         <!-- Title & Orientation -->
         <TextView
             android:id="@+id/dialog_tv_card_name"
+            style="@style/TextAppearance.Tarot.CompactScreenTitle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="XVI. 高塔 (The Tower)"
-            android:textColor="@color/tarot_gold_accent"
-            android:textSize="22sp"
-            android:textStyle="bold"
             android:gravity="center" />
 
         <TextView
             android:id="@+id/dialog_tv_orientation"
+            style="@style/TextAppearance.Tarot.StatusBadgeMedium"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
             android:text="逆位 (Reversed)"
-            android:textColor="@color/tarot_status_text"
-            android:textSize="15sp"
-            android:textStyle="bold"
             android:paddingHorizontal="14dp"
             android:paddingVertical="5dp"
             android:background="@color/tarot_reversed_crimson" />
 
         <TextView
             android:id="@+id/dialog_tv_arcana_suit"
+            style="@style/TextAppearance.Tarot.SecondaryMedium"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="6dp"
-            android:text="大阿爾克那 • 主牌"
-            android:textColor="@color/tarot_text_secondary"
-            android:textSize="15sp" />
+            android:text="大阿爾克那 • 主牌" />
 
         <!-- Card Image Frame -->
         <FrameLayout
@@ -71,34 +66,28 @@
         <!-- Keywords -->
         <TextView
             android:id="@+id/dialog_tv_keywords"
+            style="@style/TextAppearance.Tarot.AccentBody"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="當前狀態關鍵字："
-            android:textColor="@color/tarot_gold_light"
-            android:textSize="16sp"
-            android:textStyle="bold" />
+            android:text="當前狀態關鍵字：" />
 
         <!-- Full Description -->
         <TextView
             android:id="@+id/dialog_tv_description"
+            style="@style/TextAppearance.Tarot.Body"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
             android:text="這張牌通常代表的完整意涵與象徵意義..."
-            android:textColor="@color/tarot_text_primary"
-            android:textSize="16sp"
             android:lineSpacingExtra="5dp" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/dialog_btn_close"
+            style="@style/Widget.Tarot.Button.PrimaryProminent"
             android:layout_width="match_parent"
             android:layout_height="52dp"
             android:layout_marginTop="18dp"
-            android:text="關閉"
-            android:textColor="@color/black"
-            android:textSize="17sp"
-            android:textStyle="bold"
-            android:backgroundTint="@color/tarot_gold_button" />
+            android:text="關閉" />
 
     </LinearLayout>
 </ScrollView>

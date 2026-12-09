@@ -10,42 +10,36 @@
 
     <TextView
         android:id="@+id/tv_deck_card_name"
+        style="@style/TextAppearance.Tarot.Heading"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:textColor="@color/tarot_text_primary"
-        android:textSize="17sp"
-        android:textStyle="bold" />
+        android:layout_height="wrap_content" />
 
     <TextView
         android:id="@+id/tv_deck_card_category"
+        style="@style/TextAppearance.Tarot.AccentCaption"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="4dp"
-        android:textColor="@color/tarot_gold_light"
-        android:textSize="12sp" />
+        android:layout_marginTop="4dp" />
 
     <TextView
         android:id="@+id/tv_deck_card_keywords"
+        style="@style/TextAppearance.Tarot.Caption"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
-        android:textColor="@color/tarot_text_secondary"
-        android:textSize="12sp" />
+        android:layout_marginTop="8dp" />
 
     <TextView
         android:id="@+id/tv_deck_card_upright_description"
+        style="@style/TextAppearance.Tarot.SmallBody"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="6dp"
-        android:textColor="@color/tarot_text_primary"
-        android:textSize="13sp" />
+        android:layout_marginTop="6dp" />
 
     <TextView
         android:id="@+id/tv_deck_card_reversed_description"
+        style="@style/TextAppearance.Tarot.SmallBody"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="6dp"
-        android:textColor="@color/tarot_text_primary"
-        android:textSize="13sp" />
+        android:layout_marginTop="6dp" />
 
 </LinearLayout>

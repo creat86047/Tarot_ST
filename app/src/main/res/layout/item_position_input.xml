@@ -11,22 +11,18 @@
 
     <TextView
         android:id="@+id/tv_position_label"
+        style="@style/TextAppearance.Tarot.PositionBody"
         android:layout_width="88dp"
         android:layout_height="wrap_content"
-        android:text="位置 1"
-        android:textColor="@color/tarot_gold_accent"
-        android:textSize="16sp"
-        android:textStyle="bold" />
+        android:text="位置 1" />
 
     <EditText
         android:id="@+id/et_position_meaning"
+        style="@style/TextAppearance.Tarot.InputBody"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_weight="1"
         android:hint="請輸入此位置代表的意涵"
-        android:textColorHint="@color/tarot_text_secondary"
-        android:textColor="@color/tarot_text_primary"
-        android:textSize="16sp"
         android:padding="12dp"
         android:background="@color/tarot_surface_variant"
         android:inputType="text"

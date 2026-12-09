@@ -127,21 +127,18 @@ public abstract class BaseActivity extends AppCompatActivity {
 
         TextView messageView = dialog.findViewById(android.R.id.message);
         if (messageView != null) {
-            messageView.setTextColor(ContextCompat.getColor(this, R.color.tarot_text_primary));
-            messageView.setTextSize(14f);
+            messageView.setTextAppearance(R.style.TextAppearance_Tarot_DialogBody);
             messageView.setLineSpacing(6f, 1.15f);
         }
 
         TextView titleView = dialog.findViewById(android.R.id.title);
         if (titleView != null) {
-            titleView.setTextColor(ContextCompat.getColor(this, R.color.tarot_gold_accent));
-            titleView.setTextSize(18f);
+            titleView.setTextAppearance(R.style.TextAppearance_Tarot_DialogTitle);
         }
 
         Button positiveButton = dialog.getButton(AlertDialog.BUTTON_POSITIVE);
         if (positiveButton != null) {
-            positiveButton.setTextColor(ContextCompat.getColor(this, R.color.tarot_gold_accent));
-            positiveButton.setTextSize(15f);
+            positiveButton.setTextAppearance(R.style.TextAppearance_Tarot_DialogAction);
         }
     }
 }

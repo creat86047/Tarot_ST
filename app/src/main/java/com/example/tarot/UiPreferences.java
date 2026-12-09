@@ -8,10 +8,13 @@ public final class UiPreferences {
     public static final int MIN_FONT_SIZE = 12;
     public static final int MAX_FONT_SIZE = 16;
     public static final int DEFAULT_FONT_SIZE = 14;
+    public static final int CARD_DECK_CLASSIC = 0;
+    public static final int CARD_DECK_SECOND = 1;
 
     private static final String PREFERENCES_NAME = "TarotPrefs";
     private static final String KEY_NIGHT_MODE = "ui_night_mode";
     private static final String KEY_FONT_SIZE = "ui_font_size";
+    private static final String KEY_CARD_DECK = "ui_card_deck";
 
     private UiPreferences() {
     }
@@ -22,6 +25,14 @@ public final class UiPreferences {
 
     public static void setNightMode(Context context, boolean nightMode) {
         preferences(context).edit().putBoolean(KEY_NIGHT_MODE, nightMode).apply();
+    }
+
+    public static int getCardDeck(Context context) {
+        return clampCardDeck(preferences(context).getInt(KEY_CARD_DECK, CARD_DECK_CLASSIC));
+    }
+
+    public static void setCardDeck(Context context, int cardDeck) {
+        preferences(context).edit().putInt(KEY_CARD_DECK, clampCardDeck(cardDeck)).apply();
     }
 
     public static int getFontSize(Context context) {
@@ -36,6 +47,10 @@ public final class UiPreferences {
 
     static int clampFontSize(int fontSize) {
         return Math.max(MIN_FONT_SIZE, Math.min(MAX_FONT_SIZE, fontSize));
+    }
+
+    static int clampCardDeck(int cardDeck) {
+        return cardDeck == CARD_DECK_SECOND ? CARD_DECK_SECOND : CARD_DECK_CLASSIC;
     }
 
     private static SharedPreferences preferences(Context context) {

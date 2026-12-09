@@ -22,6 +22,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 
 public class DrawnCardAdapter extends RecyclerView.Adapter<DrawnCardAdapter.ViewHolder> {
 
@@ -73,7 +74,7 @@ public class DrawnCardAdapter extends RecyclerView.Adapter<DrawnCardAdapter.View
             holder.tvCardName.setText(card.getName() + " (" + card.getEnglishName() + ")");
             holder.tvCardName.setVisibility(View.VISIBLE);
 
-            // 動態載入左側 assets/cards/ 中的卡牌圖片或預設框
+            // Load the selected deck's card artwork or the fallback frame.
             loadCardImage(holder.ivCardImage, context, card);
 
             if (card.isReversed()) {
@@ -163,34 +164,33 @@ public class DrawnCardAdapter extends RecyclerView.Adapter<DrawnCardAdapter.View
     }
 
     private boolean loadCardImage(ImageView ivCardImage, Context context, TarotCard card) {
-        if (ivCardImage == null || card == null) return false;
-        try {
-            AssetManager assetManager = context.getAssets();
-            String pngPath = "cards/card_" + card.getId() + ".png";
-            String jpgPath = "cards/card_" + card.getId() + ".jpg";
-
-            InputStream is = null;
-            try {
-                is = assetManager.open(pngPath);
-            } catch (IOException ignored) {
-                try {
-                    is = assetManager.open(jpgPath);
-                } catch (IOException ignored2) {}
-            }
-
-            if (is != null) {
-                Drawable drawable = Drawable.createFromStream(is, null);
-                ivCardImage.setImageDrawable(drawable);
-                ivCardImage.setVisibility(View.VISIBLE);
-                ivCardImage.setRotation(card.isReversed() ? 180f : 0f); // 逆位時自動旋轉 180 度
-                is.close();
-                return true;
-            }
-        } catch (Exception e) {
-            e.printStackTrace();
+        if (ivCardImage == null || card == null) {
+            return false;
         }
 
-        // 當尚無上傳圖片時，顯示預設卡牌框
+        AssetManager assetManager = context.getAssets();
+        boolean useSecondDeck = UiPreferences.getCardDeck(context) == UiPreferences.CARD_DECK_SECOND;
+        String cardName = useSecondDeck
+                ? String.format(Locale.ROOT, "card_%02d", card.getId())
+                : "card_" + card.getId();
+        String assetDirectory = useSecondDeck ? "cards02" : "cards";
+
+        for (String extension : new String[]{".png", ".jpg"}) {
+            try {
+                try (InputStream is = assetManager.open(assetDirectory + "/" + cardName + extension)) {
+                    Drawable drawable = Drawable.createFromStream(is, null);
+                    if (drawable != null) {
+                        ivCardImage.setImageDrawable(drawable);
+                        ivCardImage.setVisibility(View.VISIBLE);
+                        ivCardImage.setRotation(card.isReversed() ? 180f : 0f);
+                        return true;
+                    }
+                }
+            } catch (IOException ignored) {
+                // Try the next supported image format.
+            }
+        }
+
         ivCardImage.setImageDrawable(ContextCompat.getDrawable(context, R.drawable.card_back_placeholder));
         ivCardImage.setVisibility(View.VISIBLE);
         ivCardImage.setRotation(0f);

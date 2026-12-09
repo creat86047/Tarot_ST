@@ -1,5 +1,6 @@
 package com.example.tarot;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.widget.RadioGroup;
 import android.widget.TextView;
@@ -32,6 +33,20 @@ public class SettingsActivity extends BaseActivity {
                 AppCompatDelegate.setDefaultNightMode(nightMode
                         ? AppCompatDelegate.MODE_NIGHT_YES : AppCompatDelegate.MODE_NIGHT_NO);
             }
+        });
+
+        RadioGroup radioGroupCardDeck = findViewById(R.id.radio_group_card_deck);
+        radioGroupCardDeck.check(UiPreferences.getCardDeck(this) == UiPreferences.CARD_DECK_SECOND
+                ? R.id.radio_deck_second : R.id.radio_deck_classic);
+        radioGroupCardDeck.setOnCheckedChangeListener((group, checkedId) ->
+                UiPreferences.setCardDeck(this, checkedId == R.id.radio_deck_second
+                        ? UiPreferences.CARD_DECK_SECOND : UiPreferences.CARD_DECK_CLASSIC));
+
+        MaterialButton btnPreviewDeck = findViewById(R.id.btn_preview_deck);
+        btnPreviewDeck.setOnClickListener(v -> {
+            Intent intent = new Intent(this, DeckBrowseActivity.class);
+            intent.putExtra(DeckBrowseActivity.EXTRA_PREVIEW_MODE, true);
+            startActivity(intent);
         });
 
         tvFontSize = findViewById(R.id.tv_font_size);

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="tarot_text_caption">12sp</dimen>
+    <dimen name="tarot_text_small">13sp</dimen>
+    <dimen name="tarot_text_body_small">14sp</dimen>
+    <dimen name="tarot_text_body_medium">15sp</dimen>
+    <dimen name="tarot_text_body">16sp</dimen>
+    <dimen name="tarot_text_position">16sp</dimen>
+    <dimen name="tarot_text_count">22sp</dimen>
+    <dimen name="tarot_text_heading">17sp</dimen>
+    <dimen name="tarot_text_section_title">18sp</dimen>
+    <dimen name="tarot_text_button_emphasis">19sp</dimen>
+    <dimen name="tarot_text_screen_title_compact">22sp</dimen>
+    <dimen name="tarot_text_screen_title">24sp</dimen>
+    <dimen name="tarot_text_app_title">28sp</dimen>
+</resources>

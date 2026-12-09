@@ -17,13 +17,11 @@
 
         <TextView
             android:id="@+id/tv_history_date"
+            style="@style/TextAppearance.Tarot.Accent"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:text="2026/11/23 14:00"
-            android:textColor="@color/tarot_gold_light"
-            android:textSize="14sp"
-            android:textStyle="bold" />
+            android:text="2026/11/23 14:00" />
 
         <ImageButton
             android:id="@+id/btn_delete_history"
@@ -36,32 +34,27 @@
 
     <TextView
         android:id="@+id/tv_history_question"
+        style="@style/TextAppearance.Tarot.CardTitle"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="4dp"
-        android:text="問題：近期事業突破點"
-        android:textColor="@color/tarot_text_primary"
-        android:textSize="18sp"
-        android:textStyle="bold" />
+        android:text="問題：近期事業突破點" />
 
     <TextView
         android:id="@+id/tv_history_spread"
+        style="@style/TextAppearance.Tarot.PositionMedium"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="4dp"
-        android:text="牌陣：五牌陣"
-        android:textColor="@color/tarot_gold_accent"
-        android:textSize="15sp"
-        android:textStyle="bold" />
+        android:text="牌陣：五牌陣" />
 
     <TextView
         android:id="@+id/tv_history_cards_summary"
+        style="@style/TextAppearance.Tarot.Secondary"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="6dp"
         android:text="抽牌摘要：1. 愚者(正位) | 2. 高塔(逆位)"
-        android:textColor="@color/tarot_text_secondary"
-        android:textSize="14sp"
         android:maxLines="2"
         android:ellipsize="end" />
 

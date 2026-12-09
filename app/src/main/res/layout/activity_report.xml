@@ -12,12 +12,10 @@
 
     <!-- Header -->
     <TextView
+        style="@style/TextAppearance.Tarot.ScreenTitle"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="@string/title_report"
-        android:textColor="@color/tarot_gold_accent"
-        android:textSize="24sp"
-        android:textStyle="bold" />
+        android:text="@string/title_report" />
 
     <ScrollView
         android:layout_width="match_parent"
@@ -42,33 +40,27 @@
 
                 <TextView
                     android:id="@+id/tv_report_question"
+                    style="@style/TextAppearance.Tarot.Heading"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="占卜問題："
-                    android:textColor="@color/tarot_text_primary"
-                    android:textSize="17sp"
-                    android:textStyle="bold" />
+                    android:text="占卜問題：" />
 
                 <TextView
                     android:id="@+id/tv_report_stats"
+                    style="@style/TextAppearance.Tarot.AccentMedium"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="6dp"
-                    android:text="牌陣：五牌陣 | 統計：正位 3 / 逆位 2 | 大牌 2 / 小牌 3"
-                    android:textColor="@color/tarot_gold_light"
-                    android:textSize="15sp"
-                    android:textStyle="bold" />
+                    android:text="牌陣：五牌陣 | 統計：正位 3 / 逆位 2 | 大牌 2 / 小牌 3" />
             </LinearLayout>
 
             <!-- Cards RecyclerView -->
             <TextView
+                style="@style/TextAppearance.Tarot.Heading"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
-                android:text="全牌陣抽牌鎖定記錄："
-                android:textColor="@color/tarot_text_primary"
-                android:textSize="17sp"
-                android:textStyle="bold" />
+                android:text="全牌陣抽牌鎖定記錄：" />
 
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/rv_report_cards"
@@ -79,21 +71,18 @@
 
             <!-- AI Prompt Preview Box -->
             <TextView
+                style="@style/TextAppearance.Tarot.AccentHeading"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
-                android:text="AI 解牌 Prompt (預覽與匯出區)："
-                android:textColor="@color/tarot_gold_accent"
-                android:textSize="17sp"
-                android:textStyle="bold" />
+                android:text="AI 解牌 Prompt (預覽與匯出區)：" />
 
             <TextView
+                style="@style/TextAppearance.Tarot.Secondary"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
-                android:text="@string/ai_prompt_notice"
-                android:textColor="@color/tarot_text_secondary"
-                android:textSize="14sp" />
+                android:text="@string/ai_prompt_notice" />
 
             <EditText
                 android:id="@+id/et_ai_prompt"
@@ -102,8 +91,7 @@
                 android:layout_marginTop="8dp"
                 android:background="@color/tarot_surface_variant"
                 android:padding="12dp"
-                android:textColor="@color/tarot_text_primary"
-                android:textSize="14sp"
+                style="@style/TextAppearance.Tarot.BodySmall"
                 android:gravity="top|start"
                 android:focusable="true"
                 android:focusableInTouchMode="true"
@@ -122,13 +110,10 @@
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btn_copy_prompt"
+            style="@style/Widget.Tarot.Button.PrimaryProminent"
             android:layout_width="match_parent"
             android:layout_height="52dp"
-            android:text="@string/btn_copy_ai_prompt"
-            android:textColor="@color/black"
-            android:textSize="17sp"
-            android:textStyle="bold"
-            android:backgroundTint="@color/tarot_gold_button" />
+            android:text="@string/btn_copy_ai_prompt" />
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -138,26 +123,20 @@
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btn_share"
+                style="@style/Widget.Tarot.Button.SurfaceCompact"
                 android:layout_width="0dp"
                 android:layout_height="48dp"
                 android:layout_weight="1"
-                android:text="@string/btn_share_report"
-                android:textColor="@color/tarot_text_primary"
-                android:textSize="15sp"
-                android:textStyle="bold"
-                android:backgroundTint="@color/tarot_surface" />
+                android:text="@string/btn_share_report" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btn_new_reading"
+                style="@style/Widget.Tarot.Button.SecondaryCompact"
                 android:layout_width="0dp"
                 android:layout_height="48dp"
                 android:layout_weight="1"
                 android:layout_marginStart="8dp"
-                android:text="@string/btn_new_reading"
-                android:textColor="@color/tarot_text_primary"
-                android:textSize="15sp"
-                android:textStyle="bold"
-                android:backgroundTint="@color/tarot_surface_variant" />
+                android:text="@string/btn_new_reading" />
         </LinearLayout>
     </LinearLayout>
 

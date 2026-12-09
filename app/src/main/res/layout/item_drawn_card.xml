@@ -20,22 +20,18 @@
 
         <TextView
             android:id="@+id/tv_card_position"
+            style="@style/TextAppearance.Tarot.PositionTitle"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:text="第 1 張 • 現狀"
-            android:textColor="@color/tarot_gold_accent"
-            android:textSize="17sp"
-            android:textStyle="bold" />
+            android:text="第 1 張 • 現狀" />
 
         <TextView
             android:id="@+id/tv_lock_badge"
+            style="@style/TextAppearance.Tarot.AccentSmall"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="🔒 已鎖定 (點擊看牌義)"
-            android:textColor="@color/tarot_gold_light"
-            android:textSize="13sp"
-            android:textStyle="bold"
             android:paddingHorizontal="8dp"
             android:paddingVertical="4dp"
             android:background="@color/tarot_surface_variant" />
@@ -89,22 +85,18 @@
 
                 <TextView
                     android:id="@+id/tv_card_name"
+                    style="@style/TextAppearance.Tarot.CardTitle"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="高塔 (The Tower)"
-                    android:textColor="@color/tarot_text_primary"
-                    android:textSize="18sp"
-                    android:textStyle="bold" />
+                    android:text="高塔 (The Tower)" />
 
                 <TextView
                     android:id="@+id/tv_orientation"
+                    style="@style/TextAppearance.Tarot.StatusBadge"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="逆位"
-                    android:textColor="@color/tarot_status_text"
-                    android:textSize="14sp"
-                    android:textStyle="bold"
                     android:paddingHorizontal="8dp"
                     android:paddingVertical="4dp"
                     android:background="@color/tarot_reversed_crimson" />
@@ -112,31 +104,27 @@
 
             <TextView
                 android:id="@+id/tv_arcana_suit"
+                style="@style/TextAppearance.Tarot.Secondary"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
-                android:text="大阿爾克那 • 主牌"
-                android:textColor="@color/tarot_text_secondary"
-                android:textSize="14sp" />
+                android:text="大阿爾克那 • 主牌" />
 
             <TextView
                 android:id="@+id/tv_keywords"
+                style="@style/TextAppearance.Tarot.Accent"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="6dp"
-                android:text="關鍵字：抗拒變革、緊抓殘局"
-                android:textColor="@color/tarot_gold_light"
-                android:textSize="14sp"
-                android:textStyle="bold" />
+                android:text="關鍵字：抗拒變革、緊抓殘局" />
 
             <TextView
                 android:id="@+id/tv_description"
+                style="@style/TextAppearance.Tarot.BodySmall"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
                 android:text="象徵崩解虛幻的結構，點擊可看完整牌義。"
-                android:textColor="@color/tarot_text_primary"
-                android:textSize="14sp"
                 android:lineSpacingExtra="2dp"
                 android:maxLines="3"
                 android:ellipsize="end" />

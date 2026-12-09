@@ -18,6 +18,13 @@
     <string name="font_size_hint">使用 + / - 調整字體基準（12–16 sp）；系統字體放大設定仍會保留。</string>
     <string name="decrease_font_size">縮小字體</string>
     <string name="increase_font_size">放大字體</string>
+    <string name="label_card_deck">牌面樣式</string>
+    <string name="deck_classic">第一副牌面</string>
+    <string name="deck_second">第二副牌面</string>
+    <string name="btn_preview_deck">預覽目前牌面</string>
+    <string name="title_deck_preview">牌面預覽</string>
+    <string name="subtitle_deck_preview">目前選用：%1$s（共 78 張）</string>
+    <string name="back_to_settings">返回設定</string>
 
     <!-- Setup -->
     <string name="title_setup">占卜問題與牌陣設定</string>

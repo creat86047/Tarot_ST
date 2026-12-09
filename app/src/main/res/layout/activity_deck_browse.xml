@@ -12,20 +12,19 @@
 
     <!-- Header -->
     <TextView
+        android:id="@+id/tv_deck_title"
+        style="@style/TextAppearance.Tarot.CompactScreenTitle"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="78 張傳統塔羅牌庫"
-        android:textColor="@color/tarot_gold_accent"
-        android:textSize="22sp"
-        android:textStyle="bold" />
+        android:text="78 張傳統塔羅牌庫" />
 
     <TextView
+        android:id="@+id/tv_deck_subtitle"
+        style="@style/TextAppearance.Tarot.Secondary"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="4dp"
-        android:text="包含 22 張大阿爾克那與 56 張小阿爾克那（權杖/聖盃/寶劍/錢幣）"
-        android:textColor="@color/tarot_text_secondary"
-        android:textSize="14sp" />
+        android:text="包含 22 張大阿爾克那與 56 張小阿爾克那（權杖/聖盃/寶劍/錢幣）" />
 
     <!-- RecyclerView for 78 Cards -->
     <androidx.recyclerview.widget.RecyclerView
@@ -37,13 +36,10 @@
 
     <com.google.android.material.button.MaterialButton
         android:id="@+id/btn_back_home"
+        style="@style/Widget.Tarot.Button.Primary"
         android:layout_width="match_parent"
         android:layout_height="52dp"
         android:layout_marginTop="8dp"
-        android:text="返回主選單"
-        android:textColor="@color/black"
-        android:textSize="16sp"
-        android:textStyle="bold"
-        android:backgroundTint="@color/tarot_gold_button" />
+        android:text="返回主選單" />
 
 </LinearLayout>

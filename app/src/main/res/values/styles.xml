@@ -1,0 +1,234 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="TextAppearance.Tarot" parent="@android:style/TextAppearance" />
+
+    <style name="TextAppearance.Tarot.AppTitle">
+        <item name="android:textColor">@color/tarot_gold_accent</item>
+        <item name="android:textSize">@dimen/tarot_text_app_title</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="TextAppearance.Tarot.ScreenTitle">
+        <item name="android:textColor">@color/tarot_gold_accent</item>
+        <item name="android:textSize">@dimen/tarot_text_screen_title</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="TextAppearance.Tarot.CompactScreenTitle">
+        <item name="android:textColor">@color/tarot_gold_accent</item>
+        <item name="android:textSize">@dimen/tarot_text_screen_title_compact</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="TextAppearance.Tarot.SectionTitle">
+        <item name="android:textColor">@color/tarot_text_primary</item>
+        <item name="android:textSize">@dimen/tarot_text_section_title</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="TextAppearance.Tarot.Heading">
+        <item name="android:textColor">@color/tarot_text_primary</item>
+        <item name="android:textSize">@dimen/tarot_text_heading</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="TextAppearance.Tarot.Body">
+        <item name="android:textColor">@color/tarot_text_primary</item>
+        <item name="android:textSize">@dimen/tarot_text_body</item>
+    </style>
+
+    <style name="TextAppearance.Tarot.Input">
+        <item name="android:textColor">@color/tarot_text_primary</item>
+        <item name="android:textColorHint">@color/tarot_text_secondary</item>
+        <item name="android:textSize">@dimen/tarot_text_heading</item>
+    </style>
+
+    <style name="TextAppearance.Tarot.InputBody">
+        <item name="android:textColor">@color/tarot_text_primary</item>
+        <item name="android:textColorHint">@color/tarot_text_secondary</item>
+        <item name="android:textSize">@dimen/tarot_text_body</item>
+    </style>
+
+    <style name="TextAppearance.Tarot.SmallBody">
+        <item name="android:textColor">@color/tarot_text_primary</item>
+        <item name="android:textSize">@dimen/tarot_text_small</item>
+    </style>
+
+    <style name="TextAppearance.Tarot.BodyMedium">
+        <item name="android:textColor">@color/tarot_text_primary</item>
+        <item name="android:textSize">@dimen/tarot_text_body_medium</item>
+    </style>
+
+    <style name="TextAppearance.Tarot.BodySmall">
+        <item name="android:textColor">@color/tarot_text_primary</item>
+        <item name="android:textSize">@dimen/tarot_text_body_small</item>
+    </style>
+
+    <style name="TextAppearance.Tarot.Secondary">
+        <item name="android:textColor">@color/tarot_text_secondary</item>
+        <item name="android:textSize">@dimen/tarot_text_body_small</item>
+    </style>
+
+    <style name="TextAppearance.Tarot.SecondaryMedium">
+        <item name="android:textColor">@color/tarot_text_secondary</item>
+        <item name="android:textSize">@dimen/tarot_text_body_medium</item>
+    </style>
+
+    <style name="TextAppearance.Tarot.Caption">
+        <item name="android:textColor">@color/tarot_text_secondary</item>
+        <item name="android:textSize">@dimen/tarot_text_caption</item>
+    </style>
+
+    <style name="TextAppearance.Tarot.Accent">
+        <item name="android:textColor">@color/tarot_gold_light</item>
+        <item name="android:textSize">@dimen/tarot_text_body_small</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="TextAppearance.Tarot.AccentHeading">
+        <item name="android:textColor">@color/tarot_gold_light</item>
+        <item name="android:textSize">@dimen/tarot_text_heading</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="TextAppearance.Tarot.AccentMedium">
+        <item name="android:textColor">@color/tarot_gold_light</item>
+        <item name="android:textSize">@dimen/tarot_text_body_medium</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="TextAppearance.Tarot.AccentCaption">
+        <item name="android:textColor">@color/tarot_gold_light</item>
+        <item name="android:textSize">@dimen/tarot_text_caption</item>
+    </style>
+
+    <style name="TextAppearance.Tarot.AccentSmall">
+        <item name="android:textColor">@color/tarot_gold_light</item>
+        <item name="android:textSize">@dimen/tarot_text_small</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="TextAppearance.Tarot.AccentBody">
+        <item name="android:textColor">@color/tarot_gold_light</item>
+        <item name="android:textSize">@dimen/tarot_text_body</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="TextAppearance.Tarot.PositionMedium">
+        <item name="android:textColor">@color/tarot_gold_accent</item>
+        <item name="android:textSize">@dimen/tarot_text_body_medium</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="TextAppearance.Tarot.CountValue">
+        <item name="android:textColor">@color/tarot_gold_accent</item>
+        <item name="android:textSize">@dimen/tarot_text_count</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="TextAppearance.Tarot.StatusBadgeMedium">
+        <item name="android:textColor">@color/tarot_status_text</item>
+        <item name="android:textSize">@dimen/tarot_text_body_medium</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="TextAppearance.Tarot.AccentValue">
+        <item name="android:textColor">@color/tarot_gold_accent</item>
+        <item name="android:textSize">@dimen/tarot_text_section_title</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="TextAppearance.Tarot.PositionBody">
+        <item name="android:textColor">@color/tarot_gold_accent</item>
+        <item name="android:textSize">@dimen/tarot_text_position</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="TextAppearance.Tarot.CardTitle">
+        <item name="android:textColor">@color/tarot_text_primary</item>
+        <item name="android:textSize">@dimen/tarot_text_section_title</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="TextAppearance.Tarot.PositionTitle">
+        <item name="android:textColor">@color/tarot_gold_accent</item>
+        <item name="android:textSize">@dimen/tarot_text_heading</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="TextAppearance.Tarot.StatusBadge">
+        <item name="android:textColor">@color/tarot_status_text</item>
+        <item name="android:textSize">@dimen/tarot_text_body_small</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="TextAppearance.Tarot.DialogBody">
+        <item name="android:textColor">@color/tarot_text_primary</item>
+        <item name="android:textSize">@dimen/tarot_text_body_small</item>
+    </style>
+
+    <style name="TextAppearance.Tarot.DialogTitle">
+        <item name="android:textColor">@color/tarot_gold_accent</item>
+        <item name="android:textSize">@dimen/tarot_text_section_title</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="TextAppearance.Tarot.DialogAction">
+        <item name="android:textColor">@color/tarot_gold_accent</item>
+        <item name="android:textSize">@dimen/tarot_text_body_medium</item>
+    </style>
+
+    <style name="Widget.Tarot.Button" parent="Widget.Material3.Button" />
+
+    <style name="Widget.Tarot.Button.Primary">
+        <item name="android:backgroundTint">@color/tarot_gold_button</item>
+        <item name="android:textColor">@color/black</item>
+        <item name="android:textSize">@dimen/tarot_text_body</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="Widget.Tarot.Button.PrimaryProminent" parent="Widget.Tarot.Button.Primary">
+        <item name="android:textSize">@dimen/tarot_text_heading</item>
+    </style>
+
+    <style name="Widget.Tarot.Button.PrimaryLarge" parent="Widget.Tarot.Button.Primary">
+        <item name="android:textSize">@dimen/tarot_text_section_title</item>
+    </style>
+
+    <style name="Widget.Tarot.Button.PrimaryExtraLarge" parent="Widget.Tarot.Button.Primary">
+        <item name="android:textSize">@dimen/tarot_text_button_emphasis</item>
+    </style>
+
+    <style name="Widget.Tarot.Button.Secondary">
+        <item name="android:backgroundTint">@color/tarot_surface_variant</item>
+        <item name="android:textColor">@color/tarot_text_primary</item>
+        <item name="android:textSize">@dimen/tarot_text_body</item>
+    </style>
+
+    <style name="Widget.Tarot.Button.SecondaryCompact" parent="Widget.Tarot.Button.Secondary">
+        <item name="android:textSize">@dimen/tarot_text_body_medium</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="Widget.Tarot.Button.Surface" parent="Widget.Tarot.Button.Secondary">
+        <item name="android:backgroundTint">@color/tarot_surface</item>
+    </style>
+
+    <style name="Widget.Tarot.Button.Danger" parent="Widget.Tarot.Button.Secondary">
+        <item name="android:textColor">@color/tarot_danger_text</item>
+        <item name="android:textSize">@dimen/tarot_text_body_small</item>
+    </style>
+
+    <style name="Widget.Tarot.Button.Stepper" parent="Widget.Tarot.Button.Secondary">
+        <item name="android:textSize">@dimen/tarot_text_screen_title_compact</item>
+    </style>
+
+    <style name="Widget.Tarot.Button.StepperAccent" parent="Widget.Tarot.Button.Stepper">
+        <item name="android:textColor">@color/tarot_gold_accent</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="Widget.Tarot.Button.SurfaceCompact" parent="Widget.Tarot.Button.SecondaryCompact">
+        <item name="android:backgroundTint">@color/tarot_surface</item>
+    </style>
+</resources>

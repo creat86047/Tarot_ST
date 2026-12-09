@@ -14,4 +14,13 @@ public class UiPreferencesTest {
         assertEquals(UiPreferences.MAX_FONT_SIZE, UiPreferences.clampFontSize(16));
         assertEquals(UiPreferences.MAX_FONT_SIZE, UiPreferences.clampFontSize(99));
     }
+
+    @Test
+    public void cardDeckSelectionFallsBackToClassicForUnknownValues() {
+        assertEquals(UiPreferences.CARD_DECK_CLASSIC,
+                UiPreferences.clampCardDeck(UiPreferences.CARD_DECK_CLASSIC));
+        assertEquals(UiPreferences.CARD_DECK_SECOND,
+                UiPreferences.clampCardDeck(UiPreferences.CARD_DECK_SECOND));
+        assertEquals(UiPreferences.CARD_DECK_CLASSIC, UiPreferences.clampCardDeck(2));
+    }
 }

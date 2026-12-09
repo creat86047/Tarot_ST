@@ -1,6 +1,7 @@
 package com.example.tarot;
 
 import android.os.Bundle;
+import android.widget.TextView;
 
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -13,6 +14,8 @@ import java.util.List;
 
 public class DeckBrowseActivity extends BaseActivity {
 
+    public static final String EXTRA_PREVIEW_MODE = "extra_preview_mode";
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -23,6 +26,17 @@ public class DeckBrowseActivity extends BaseActivity {
 
         RecyclerView rvDeckCards = findViewById(R.id.rv_deck_cards);
         MaterialButton btnBackHome = findViewById(R.id.btn_back_home);
+        TextView tvDeckTitle = findViewById(R.id.tv_deck_title);
+        TextView tvDeckSubtitle = findViewById(R.id.tv_deck_subtitle);
+        boolean previewMode = getIntent().getBooleanExtra(EXTRA_PREVIEW_MODE, false);
+
+        if (previewMode) {
+            tvDeckTitle.setText(R.string.title_deck_preview);
+            int deckName = UiPreferences.getCardDeck(this) == UiPreferences.CARD_DECK_SECOND
+                    ? R.string.deck_second : R.string.deck_classic;
+            tvDeckSubtitle.setText(getString(R.string.subtitle_deck_preview, getString(deckName)));
+            btnBackHome.setText(R.string.back_to_settings);
+        }
 
         List<TarotCard> allCards = TarotDeck.getAllCards();
 
