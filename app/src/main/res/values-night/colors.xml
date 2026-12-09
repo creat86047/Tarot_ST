@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Night theme palette -->
+    <color name="tarot_background">#120E1E</color>
+    <color name="tarot_surface">#1E1833</color>
+    <color name="tarot_surface_variant">#2B2248</color>
+    <color name="tarot_purple_primary">#9D4EDD</color>
+    <color name="tarot_gold_accent">#E0AA3E</color>
+    <color name="tarot_gold_button">#E0AA3E</color>
+    <color name="tarot_on_secondary">#FF000000</color>
+    <color name="tarot_gold_light">#F3D085</color>
+    <color name="tarot_text_primary">#F4F1F8</color>
+    <color name="tarot_text_secondary">#B0A8C0</color>
+    <color name="tarot_reversed_crimson">#B42332</color>
+    <color name="tarot_danger_text">#F06A74</color>
+    <color name="tarot_upright_green">#176B5B</color>
+    <color name="tarot_status_text">#FFFFFFFF</color>
+    <color name="tarot_card_back">#251A40</color>
+    <color name="tarot_card_border">#5A3E85</color>
+</resources>

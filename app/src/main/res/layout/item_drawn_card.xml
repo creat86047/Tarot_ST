@@ -102,7 +102,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="逆位"
-                    android:textColor="@color/white"
+                    android:textColor="@color/tarot_status_text"
                     android:textSize="14sp"
                     android:textStyle="bold"
                     android:paddingHorizontal="8dp"
